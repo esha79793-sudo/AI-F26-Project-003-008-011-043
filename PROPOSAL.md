@@ -17,26 +17,36 @@
 **Who uses it and why:** This agent is useful for households, students, and small offices that want to reduce their electricity bills. Many people do not know which appliances consume the most electricity or how much they cost to operate. This agent makes it easier to understand electricity usage and find ways to save energy.
 
 ## Agent Design
+What it perceives (input): The agent receives appliance name, power rating in watts, daily usage hours, number of days, and electricity price per unit directly from the user. It can also read previously saved electricity usage records from a CSV file.
 
-**What it perceives (input):** The agent receives appliance name, power rating in watts, daily usage hours, and number of days directly from the user. It can also read previously saved electricity usage records from a CSV file.
+How it decides: The agent uses predefined rules and mathematical calculations to analyze electricity consumption. It calculates electricity units using the formula:
 
-**How it decides:** The agent uses predefined rules and mathematical calculations to analyze electricity consumption. It calculates electricity units using the formula: (Power Rating * Daily Usage Hours * Number of Days) / 1000. It estimates bills using the electricity price per unit entered by the user and compares consumption records to identify unusually high usage.
+Energy (kWh) = (Power Rating × Daily Usage Hours × Number of Days) / 1000
 
-**What it does (output / action):** The agent displays electricity consumption in units (kWh), estimated bills, usage alerts, and practical electricity saving recommendations. It also generates monthly electricity usage reports that users can view and save.
+It estimates electricity costs, identifies appliances with high energy consumption, compares previous usage records, and generates energy saving suggestions using simple rules.
+
+What it does (output / action): The agent displays appliance wise electricity consumption, estimated electricity costs, usage alerts, and practical electricity saving recommendations. It also generates monthly electricity usage reports that users can view and save.
+
+
+**What it does (output / action):**The agent displays appliance-wise electricity consumption, estimated electricity costs, and useful suggestions to reduce electricity usage.
 
 ### Diagram
 
-<!-- Replace this starter with your own flowchart (steps and decisions). One clear flowchart is enough. -->
-
 ```mermaid
 flowchart TD
-    A["User starts the agent"] --> B["Perceive: fetch data from website / API / files"]
-    B --> C{"Decide: condition or rule?"}
-    C -- "Yes" --> D["Act: take action A"]
-    C -- "No" --> E["Act: take action B"]
-    D --> F["Show / save result"]
-    E --> F
+    A["User starts the agent"] --> B["Enter appliance details"]
+    B --> C["Validate input data"]
+    C --> D["Calculate energy consumption"]
+    D --> E["Estimate electricity cost"]
+    E --> F{"High energy consumption?"}
+    F -- "Yes" --> G["Generate saving suggestions"]
+    F -- "No" --> H["Show normal usage"]
+    G --> I["Display consumption report"]
+    H --> I
+    I --> J["Show final results to user"]
 ```
+
+
 
 ## Tools and Libraries
 
