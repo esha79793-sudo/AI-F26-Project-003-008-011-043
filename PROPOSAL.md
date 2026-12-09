@@ -18,25 +18,32 @@
 
 ## Agent Design
 
-**What it perceives (input):** [Where does it get information? A website, files, an API, the user?]
+**What it perceives (input):** The agent takes appliance names, power ratings (watts), daily usage hours, and electricity unit rates as input from the user.
+**How it decides:** The agent calculates electricity consumption using the formula:
 
-**How it decides:** [Rules, calculations, a model, a search? Be specific.]
+Energy (kWh) = (Power × Usage Hours) / 1000
 
-**What it does (output / action):** [What does it produce or change?]
+It estimates electricity costs, identifies appliances with high energy consumption, and generates energy-saving suggestions using simple rules.
+
+**What it does (output / action):**The agent displays appliance-wise electricity consumption, estimated electricity costs, and useful suggestions to reduce electricity usage.
 
 ### Diagram
 
-<!-- Replace this starter with your own flowchart (steps and decisions). One clear flowchart is enough. -->
-
 ```mermaid
 flowchart TD
-    A["User starts the agent"] --> B["Perceive: fetch data from website / API / files"]
-    B --> C{"Decide: condition or rule?"}
-    C -- "Yes" --> D["Act: take action A"]
-    C -- "No" --> E["Act: take action B"]
-    D --> F["Show / save result"]
-    E --> F
+    A["User starts the agent"] --> B["Enter appliance details"]
+    B --> C["Validate input data"]
+    C --> D["Calculate energy consumption"]
+    D --> E["Estimate electricity cost"]
+    E --> F{"High energy consumption?"}
+    F -- "Yes" --> G["Generate saving suggestions"]
+    F -- "No" --> H["Show normal usage"]
+    G --> I["Display consumption report"]
+    H --> I
+    I --> J["Show final results to user"]
 ```
+
+
 
 ## Tools and Libraries
 
