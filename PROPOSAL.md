@@ -13,9 +13,8 @@
 
 ## Idea
 
-**One sentence:** [What does your agent do?]
-
-**Who uses it and why:** [Who has this problem, and what is painful about it today? Two or three sentences.]
+**One sentence:** The Smart Electricity Saver Agent helps users monitor their electricity consumption, estimate electricity costs, and receive suggestions to reduce electricity usage.
+**Who uses it and why:** This agent is useful for households, students, and small offices that want to reduce their electricity bills. Many people do not know which appliances consume the most electricity or how much they cost to operate. This agent makes it easier to understand electricity usage and find ways to save energy.
 
 ## Agent Design
 
