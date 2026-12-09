@@ -17,13 +17,16 @@
 **Who uses it and why:** This agent is useful for households, students, and small offices that want to reduce their electricity bills. Many people do not know which appliances consume the most electricity or how much they cost to operate. This agent makes it easier to understand electricity usage and find ways to save energy.
 
 ## Agent Design
+What it perceives (input): The agent receives appliance name, power rating in watts, daily usage hours, number of days, and electricity price per unit directly from the user. It can also read previously saved electricity usage records from a CSV file.
 
-**What it perceives (input):** The agent takes appliance names, power ratings (watts), daily usage hours, and electricity unit rates as input from the user.
-**How it decides:** The agent calculates electricity consumption using the formula:
+How it decides: The agent uses predefined rules and mathematical calculations to analyze electricity consumption. It calculates electricity units using the formula:
 
-Energy (kWh) = (Power × Usage Hours) / 1000
+Energy (kWh) = (Power Rating × Daily Usage Hours × Number of Days) / 1000
 
-It estimates electricity costs, identifies appliances with high energy consumption, and generates energy-saving suggestions using simple rules.
+It estimates electricity costs, identifies appliances with high energy consumption, compares previous usage records, and generates energy saving suggestions using simple rules.
+
+What it does (output / action): The agent displays appliance wise electricity consumption, estimated electricity costs, usage alerts, and practical electricity saving recommendations. It also generates monthly electricity usage reports that users can view and save.
+
 
 **What it does (output / action):**The agent displays appliance-wise electricity consumption, estimated electricity costs, and useful suggestions to reduce electricity usage.
 
@@ -47,35 +50,35 @@ flowchart TD
 
 ## Tools and Libraries
 
-| Need              | What we will use                        |
-| ----------------- | --------------------------------------- |
-| [Getting data]    | [e.g. requests, BeautifulSoup]          |
-| [Processing]      | [e.g. Pandas, NumPy]                    |
-| [Decision making] | [e.g. rules, a local model, OpenRouter] |
-| [Output]          | [e.g. terminal, a file, Pygame window]  |
-
-**How to run it:** [The exact commands someone would type after cloning, for example `pip install -r requirements.txt` then `python main.py`.]
+| Need | What we will use |
+|---|---|
+| Getting data | Python input and CSV files |
+| Processing | Python built in calculations and Pandas |
+| Decision making | Rule based logic and mathematical calculations |
+| Visualization | Matplotlib for electricity consumption graphs |
+| Output | Terminal display, CSV files and monthly reports |
+| Development | Visual Studio Code, Git and GitHub |
 
 ## Constraints Check
 
-- [ ] Runs from a Python script on a local computer
-- [ ] Does not use n8n, Zapier, GitHub Actions or a hosting service
-- [ ] Setup steps will be in the README and `requirements.txt` is included
-- [ ] No API keys are committed (`.env` is in `.gitignore`, `.env.example` is included)
-- [ ] Can be shown working in about five minutes
-
+- [x] Runs from a Python script on a local computer.
+- [x] Does not use n8n, Zapier, GitHub Actions, or a hosting service.
+- [x] Setup instructions will be provided in the README file.
+- [x] No API keys are required or committed to the repository.
+- [x] The basic project demonstration can be completed in about five minutes.
 ## Plan
-
-| Milestone | Goal                                              | Owner    |
-| --------- | ------------------------------------------------- | -------- |
-| 1         | [Smallest version that runs end to end]           | [Name]   |
-| 2         | [Main feature]                                    | [Name]   |
-| 3         | [Second feature or polish]                        | [Name]   |
-| 4         | [README, testing on a fresh clone, demo practice] | Everyone |
+| Milestone | Goal | Owner |
+|---|---|---|
+| 1 | Develop user input and electricity consumption calculations. | Isfah |
+| 2 | Implement electricity bill estimation and appliance usage analysis. | Laiba |
+| 3 | Develop saving recommendations, usage alerts, and monthly reports. | Sawera |
+| 4 | Complete testing, README documentation, and project demonstration. | Everyone |
 
 ## Risks
-
-| What could go wrong                     | What we will do about it                      |
-| --------------------------------------- | --------------------------------------------- |
-| [e.g. the website changes or blocks us] | [e.g. save sample pages locally to demo from] |
-| [e.g. we run out of time]               | [e.g. we will cut feature X first]            |
+| What could go wrong | What we will do about it |
+|---|---|
+| Users enter incorrect appliance information. | Validate inputs and display error messages. |
+| Electricity calculations produce incorrect results. | Test calculations using sample data. |
+| Previous electricity records are missing. | Allow users to enter new records manually. |
+| Development takes longer than expected. | Focus on essential features first and add optional features later. |
+| Required libraries are not installed. | Provide clear installation instructions in the README. |
